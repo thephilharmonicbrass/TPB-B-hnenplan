@@ -854,7 +854,9 @@ stageEl.addEventListener("pointerdown",e=>{ if(e.target===stageEl){ selId=null; 
 /* ---------- TPB-App: gemeinsame Aufstellungen (Supabase) ---------- */
 const SB_URL="https://vibrpjzjwpzifpljjukp.supabase.co";
 const SB_KEY="sb_publishable_lVHKTlObiihOnrm-724Wdg_oPmVxItB";
-const APP_URL="https://leouli23.github.io/TPB-App/beta/";
+/* Härtungsplan C1: Bühnenplaner und App liegen immer an derselben Adresse nebeneinander (bisher in Leos Konto, ab dem
+   Umzug in der Organisation thephilharmonicbrass); deshalb relativ. Dieselbe Adresse heißt auch dieselbe Anmeldung (tpb-auth). */
+const APP_URL="../TPB-App/";
 let sb=null;
 const cloud={state:"aus", me:null, email:"", canEdit:false, plans:[], projects:[], login:{step:"email",email:"",msg:"",err:""}, busy:false, missing:false};
 function escH(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
