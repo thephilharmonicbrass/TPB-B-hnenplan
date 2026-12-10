@@ -1,6 +1,6 @@
 # CLAUDE.md – TPB-B-hnenplan (öffentlich, GitHub Pages)
 
-Bühnenplaner unter https://leouli23.github.io/TPB-B-hnenplan/: eine Seite (`index.html`) mit eigenen Bibliotheken in `bibliothek/` (jsPDF, pdf.js mit Worker, supabase-js). Gemeinsame Aufstellungen speichert er in Supabase über den Login der TPB-App (`tpb-auth`). Sicherheitsregeln: `SICHERHEIT.md`.
+Bühnenplaner unter https://thephilharmonicbrass.github.io/TPB-B-hnenplan/ (ab dem Umzug C1 in die Organisation; bis dahin https://leouli23.github.io/TPB-B-hnenplan/, danach dort nur noch eine Weiterleitung): eine Seite (`index.html`) mit eigenen Bibliotheken in `bibliothek/` (jsPDF, pdf.js mit Worker, supabase-js). Gemeinsame Aufstellungen speichert er in Supabase über den Login der TPB-App (`tpb-auth`, gleiche Adresse wie die App, deshalb eine gemeinsame Anmeldung). Sicherheitsregeln: `SICHERHEIT.md`.
 
 ## Prüfung
 
