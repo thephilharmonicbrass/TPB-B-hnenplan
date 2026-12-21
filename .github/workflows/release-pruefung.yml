@@ -1,5 +1,6 @@
 # Release-Prüfung bei jedem Pull Request nach main (F-036): Bühnenplaner mit gemeinsamen Aufstellungen,
-# PDF-Bibliotheken und "kein Abruf bei fremden Servern" (27 Prüfungen, Skript buehnen-test.js).
+# PDF-Bibliotheken und "kein Abruf bei fremden Servern" (Skript buehnen-test.js), seit B2 dazu die statische
+# Schutzkopf-Prüfung aus diesem Repository (.github/pruefung/schutzkopf.js, ohne Geheimwerte).
 # Die Prüfskripte liegen im privaten Repository TPB-Backup (Ordner app-werkzeug) und werden mit einem
 # Lese-Token geholt (Geheimwert TPB_BACKUP_LESEN, nur "Contents: Read" auf TPB-Backup, von Leo angelegt).
 # Bewusst "pull_request", nicht "pull_request_target": Pull Requests aus fremden Kopien bekommen keine Geheimwerte.
@@ -48,6 +49,10 @@ jobs:
           cd buehne
           "$RUNNER_TEMP/gitleaks" git . --log-opts="--all" --config .gitleaks.toml --redact --no-banner --exit-code 1
           "$RUNNER_TEMP/gitleaks" dir . --config .gitleaks.toml --redact --no-banner --exit-code 1
+
+      - name: Schutzkopf (CSP vor allen Dateien, kein Inline-Code, keine style-/on…-Attribute, Härtungsplan B2)
+        working-directory: buehne
+        run: node .github/pruefung/schutzkopf.js index.html buehnenplan.js
 
       - name: Prüfskripte holen (TPB-Backup, nur app-werkzeug)
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
